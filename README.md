@@ -17,8 +17,8 @@ A mobile-first revision app for Chapters 1–9 of ICT600. It combines quick reca
 - Release-safe offline updates that prevent old pages from loading incompatible new scripts
 - Shareable direct link for each chapter
 - Past-paper library with seven final examinations and four Test 1 sessions
-- Corrected student schemes withheld while their controlled review is in progress
-- Complete exam-reference pack prepared for release after scheme approval
+- Corrected student schemes hidden behind a deliberate reveal step
+- Downloadable complete exam-reference pack with past papers and corrected student schemes
 
 ## Run locally
 
@@ -41,7 +41,7 @@ Question content is in `site/data/questions.js`. Every activity has a unique ID,
 
 Flashcard content is in `site/data/flashcards.js`. The deck-selection page is `site/flashcards.html`, while `site/flashcard-study.html` deliberately shows only the active deck and essential controls. Keep the category label and colour meaningful, maintain 25 cards per chapter for the current release, and include a mix of terms, patterns, code, comparisons, processes and security habits. Flashcard ratings are deliberately separate from activity mastery.
 
-Past-paper files are in `site/resources/exams`. The student-facing index is `site/exams.html`; keep the question and corrected scheme as a matched pair when adding a session, but do not expose scheme or pack links until the publication gate passes.
+Past-paper files are in `site/resources/exams`. The student-facing index is `site/exams.html`; keep the question and corrected scheme as a matched pair when adding a session. For future sets, do not expose scheme or pack links until the publication gate passes.
 
 For the complete reusable method—from source auditing and scheme correction to tracking, testing and deployment—see [SUBJECT-REVISION-HUB-WORKFLOW.md](SUBJECT-REVISION-HUB-WORKFLOW.md).
 

@@ -1,4 +1,4 @@
-const RELEASE = "10";
+const RELEASE = "12";
 const CACHE_PREFIX = "ict600-revision-v";
 const CACHE = `${CACHE_PREFIX}${RELEASE}`;
 const RETAIN_RELEASES = 3;
@@ -8,15 +8,15 @@ const CORE = [
   "./exams.html",
   "./flashcards.html",
   "./flashcard-study.html",
-  "./assets/styles.css?release=10",
-  "./assets/engine.js?release=10",
-  "./assets/app.js?release=10",
-  "./assets/flashcard-engine.js?release=10",
-  "./assets/flashcard-setup.js?release=10",
-  "./assets/flashcard-study.js?release=10",
-  "./data/questions.js?release=10",
-  "./data/flashcards.js?release=10",
-  "./manifest.webmanifest?release=10",
+  "./assets/styles.css?release=12",
+  "./assets/engine.js?release=12",
+  "./assets/app.js?release=12",
+  "./assets/flashcard-engine.js?release=12",
+  "./assets/flashcard-setup.js?release=12",
+  "./assets/flashcard-study.js?release=12",
+  "./data/questions.js?release=12",
+  "./data/flashcards.js?release=12",
+  "./manifest.webmanifest?release=12",
   "./favicon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png"

@@ -34,9 +34,9 @@ Flashcard memory is stored separately from activity mastery. Colour identifies t
 
 1. From the home page, choose **Browse past papers**.
 2. Open the question and attempt it before looking at the answer.
-3. Corrected schemes are temporarily hidden while their final controlled review is completed.
+3. Expand **Reveal corrected scheme** only when ready to review.
 4. Accept equivalent correct wording or code when it satisfies the stated requirements.
-5. The complete downloadable pack will return after the scheme review is approved.
+5. Use **Download complete pack** to keep all 11 past questions, corrected student schemes and guidance offline.
 
 ## Marking principle
 
