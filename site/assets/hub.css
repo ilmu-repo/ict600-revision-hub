@@ -93,3 +93,8 @@ html.large-type .headerRow{display:grid;grid-template-columns:auto 1fr;padding-t
 .past-study .answer-ref{font-size:.95rem;font-weight:700}
 .past-study .answer-ref small{margin:0;font-weight:400;font-size:.88rem}
 @media(max-width:34rem){.past-study .actions{align-items:stretch;flex-direction:column;gap:6px}.past-study .btn{width:100%}.past-study .answer-ref,.past-study .topic-ref{align-self:center;text-align:center}}
+
+/* Keep each tab label and its count together across browser flex sizing. */
+.tabs .tab{flex:0 0 auto;min-width:max-content;white-space:nowrap;overflow-wrap:normal}
+.tab-label,.tabs .count{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal}
+.paper-shelf .bar{row-gap:0}

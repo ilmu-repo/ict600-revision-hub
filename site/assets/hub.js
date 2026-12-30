@@ -103,7 +103,7 @@ function attachSearch(cb){let a=$('#search'),b=$('#clear');function change(){b.s
 function library(){
  let n=prefs.last;
  main.innerHTML=`<section class="hero">${$('#art').innerHTML}<span class="kicker">Web Technology and Application</span><h1>Lecture notes</h1>${search('Search chapters or topics',query)}</section>${n&&chapters[n-1]?link('Last opened: Chapter '+n+' · '+chapters[n-1][0],'notes/'+n,'again'):''}
- <div class="bar split"><div class="tabs"><button class="tab" id="all">All chapters <span class="count">9</span></button><button class="tab" id="saved">Saved <span id="sc" class="count"></span></button></div><div class="seg" role="group" aria-label="Layout">${tool('id="grid"','grid','Grid view')}${tool('id="list"','list','List view')}</div></div><span id="status" role="status" class="sr"></span><div id="cards"></div>`;
+ <div class="bar split"><div class="tabs"><button class="tab" id="all"><span class="tab-label">All chapters</span><span class="count">9</span></button><button class="tab" id="saved"><span class="tab-label">Saved</span><span id="sc" class="count"></span></button></div><div class="seg" role="group" aria-label="Layout">${tool('id="grid"','grid','Grid view')}${tool('id="list"','list','List view')}</div></div><span id="status" role="status" class="sr"></span><div id="cards"></div>`;
  const draw=()=>{for(let [sel,v] of Object.entries({all:!onlySaved,saved:onlySaved,grid:prefs.layout=='grid',list:prefs.layout=='list'})){let a=$('#'+sel);a.classList.toggle('on',v);a.setAttribute('aria-pressed',v)} grid()};
  $('#all').onclick=()=>{onlySaved=false;draw()};$('#saved').onclick=()=>{onlySaved=true;draw()};
  for(let k of ['grid','list'])$('#'+k).onclick=()=>{prefs.layout=k;store();draw()};
@@ -252,7 +252,7 @@ function exams(){
  main.innerHTML=`<div class="paper-shelf">
   <div class="split"><h1>Past papers</h1>
    <a class="crumb pack" href="resources/ICT600-Student-Exam-Reference-Pack.zip" download>${icon('download',17)} Download all (ZIP)</a></div>
-  <div class="tabs bar">${groups.map(g=>`<a class="tab ${g===selected?'on':''}" href="${g[2]}" ${g===selected?'aria-current="page"':''}>${g[0]} <span class="count">${papers.filter(b=>b.kind===g[1]).length}</span></a>`).join('')}</div>
+  <div class="tabs bar">${groups.map(g=>`<a class="tab ${g===selected?'on':''}" href="${g[2]}" ${g===selected?'aria-current="page"':''}><span class="tab-label">${g[0]}</span><span class="count">${papers.filter(b=>b.kind===g[1]).length}</span></a>`).join('')}</div>
   <ul class="paper-list" aria-label="${selected[0]}">${papers.filter(b=>b.kind===selected[1]).reverse().map(paperRow).join('')}</ul>
   <p class="subtle gap">The suggested answer schemes are for revision. They are not official UiTM marking schemes.</p>
  </div>`;
