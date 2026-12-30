@@ -34,7 +34,7 @@ test("every activity contains the fields required by its interaction", () => {
 
 test("offline cache lists existing files", () => {
   const serviceWorker = fs.readFileSync(path.join(root, "site/sw.js"), "utf8");
-  assert.match(serviceWorker, /const RELEASE = "15"/);
+  assert.match(serviceWorker, /const RELEASE = "16"/);
   const match = serviceWorker.match(/const CORE = \[([\s\S]*?)\];/);
   assert.ok(match);
   const files = [...match[1].matchAll(/"\.\/(.*?)"/g)].map((entry) => entry[1].split("?")[0]).filter(Boolean);
@@ -53,7 +53,10 @@ test("release cache prevents mixed HTML and script versions", () => {
     const html = fs.readFileSync(path.join(root, "site", file), "utf8");
     const shellReferences = [...html.matchAll(/(?:src|href)="((?:assets|data)\/[^"?]+|manifest\.webmanifest)([^"]*)"/g)];
     assert.ok(shellReferences.length > 0, `${file} should load release-bound shell files`);
-    shellReferences.forEach((reference) => assert.match(reference[2], /\?release=15/, `Unversioned shell file in ${file}: ${reference[1]}`));
+    for (const [, asset, query] of shellReferences) {
+      assert.match(query, /^\?release=\d+$/);
+      assert.ok(serviceWorker.includes(`"./${asset}${query}"`), `Missing cache entry for ${file}: ${asset}${query}`);
+    }
   });
 });
 
@@ -113,18 +116,32 @@ test("past papers provide direct matching document pairs and valid chapter pract
   const hub = fs.readFileSync(path.join(root, "site/assets/hub.js"), "utf8");
   const { docs, papers } = vm.runInNewContext(hub.slice(0, hub.indexOf("const $=")) + "({docs,papers})");
   const pairs = new Set();
+  let partCount = 0;
   for (const paper of papers) {
     const question = docs["p" + paper.i].path;
     const scheme = docs["s" + paper.i];
     assert.equal(scheme.path, question.replace("/Questions/", "/").replace(/-Question\.(pdf|docx)$/, "-Corrected-Student-Scheme.pdf"));
     for (const resource of [question, scheme.path]) assert.ok(fs.existsSync(path.join(root, "site", resource)), resource);
     pairs.add(question);
+    const paperPages = docs["p" + paper.i].pages;
+    const seen = new Set();
     for (const part of paper.qs) {
+      partCount++;
+      assert.ok(!seen.has(part.n));
+      seen.add(part.n);
+      assert.ok(paperPages ? part.paperPage >= 2 && part.paperPage <= paperPages : part.paperPage === 0);
+      if (part.endPage) assert.ok(part.endPage > part.paperPage && part.endPage <= paperPages);
+      const samePage = paper.qs.filter(item => item.p === part.p);
+      assert.equal(part.slot, samePage.length > 1 ? samePage.indexOf(part) + 1 : undefined);
+      assert.deepEqual([...part.c], Object.keys(part.notes).map(Number));
+      for (const ch of part.c) assert.ok(part.notes[ch] >= 1 && part.notes[ch] <= docs["n" + ch].pages);
+      if (part.related) assert.ok(part.c.includes(part.related) && part.c.length > 1);
       assert.ok(part.c.length && part.c.every(id => data.chapters.some(ch => ch.id === id)));
       assert.ok(part.p >= 1 && part.p <= scheme.pages);
     }
   }
   assert.equal(pairs.size, 11);
+  assert.equal(partCount, 131);
   const pack = "resources/ICT600-Student-Exam-Reference-Pack.zip";
   assert.ok(hub.includes('href="' + pack + '"') && fs.existsSync(path.join(root, "site", pack)));
   for (const file of ["exams.html","paper-library.html"]) {

@@ -86,3 +86,10 @@ html.large-type .headerRow{display:grid;grid-template-columns:auto 1fr;padding-t
  .paper-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .paper-row>div{grid-column:1/-1}
 }
+
+.past-study .part-name{display:block;margin:14px 0 4px;color:var(--muted);font-size:.94rem}
+.past-study .topic-ref{margin:0;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+.past-study .actions{column-gap:18px}
+.past-study .answer-ref{font-size:.95rem;font-weight:700}
+.past-study .answer-ref small{margin:0;font-weight:400;font-size:.88rem}
+@media(max-width:34rem){.past-study .actions{align-items:stretch;flex-direction:column;gap:6px}.past-study .btn{width:100%}.past-study .answer-ref,.past-study .topic-ref{align-self:center;text-align:center}}
