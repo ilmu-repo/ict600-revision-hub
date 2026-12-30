@@ -1,4 +1,4 @@
-const RELEASE = "18";
+const RELEASE = "19";
 const CACHE_PREFIX = "ict600-revision-v";
 const CACHE = `${CACHE_PREFIX}${RELEASE}`;
 const RETAIN_RELEASES = 3;
@@ -8,7 +8,7 @@ const CORE = [
   "./practice.html",
   "./paper-library.html",
   "./assets/hub.js?release=18",
-  "./assets/hub.css?release=18",
+  "./assets/hub.css?release=19",
   "./assets/study-theme.js?release=15",
   "./assets/study-theme.css?release=15",
   "./exams.html",

@@ -98,3 +98,53 @@ html.large-type .headerRow{display:grid;grid-template-columns:auto 1fr;padding-t
 .tabs .tab{flex:0 0 auto;min-width:max-content;white-space:nowrap;overflow-wrap:normal}
 .tab-label,.tabs .count{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal}
 .paper-shelf .bar{row-gap:0}
+
+/* Give the hub its own navigation layout instead of relying on generic nav sizing. */
+#hub-header .headerRow{
+  display:grid; position:relative; grid-template-columns:max-content minmax(0,1fr) max-content;
+  grid-template-rows:auto; align-items:center; gap:clamp(12px,2vw,28px);
+}
+#hub-header .brand{grid-area:1/1/2/2;min-width:0}
+#hub-header .tools{grid-area:1/3/2/4;justify-self:end;justify-content:end}
+#hub-header #menu{
+  grid-area:1/2/2/3; display:flex; position:static; inset:auto; z-index:auto;
+  width:auto; height:auto; min-width:0; min-height:0; margin:0; padding:0;
+  float:none; transform:none; border:0; background:transparent;
+  flex-wrap:wrap; align-items:stretch; align-self:stretch; justify-content:center;
+  column-gap:clamp(12px,2.2vw,36px); row-gap:0;
+}
+#hub-header #menu a{
+  position:relative; display:flex; flex:0 0 auto; flex-direction:row; align-items:center;
+  justify-content:center; align-self:stretch; min-height:44px; padding:0;
+  white-space:nowrap; overflow-wrap:normal;
+}
+#hub-header #menu a.active:after{top:auto;bottom:0;left:0;right:0;width:100%}
+#hub-header #menu svg,#hub-header #menu .mob{display:none}
+#hub-header #menu .wide{display:inline}
+@media(max-width:900px){
+  #hub-header .headerRow{grid-template-columns:minmax(0,1fr) max-content;gap:10px}
+  #hub-header .tools{grid-area:1/2/2/3}
+  #hub-header #menu{
+    position:fixed;inset:auto 0 0;z-index:5;grid-area:auto;
+    width:100%;min-height:66px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:0;background:var(--card);border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom,0);
+  }
+  #hub-header #menu a{flex-direction:column;gap:4px;padding:9px 2px;white-space:normal;overflow-wrap:anywhere}
+  #hub-header #menu a.active:after{top:0;bottom:auto;left:22%;right:22%;width:56%}
+  #hub-header #menu .wide{display:none}
+  #hub-header #menu svg,#hub-header #menu .mob{display:block}
+}
+@media(max-height:420px) and (max-width:900px){
+  #hub-header #menu{position:static;inset:auto;grid-area:2/1/3/-1;width:auto;min-height:0;border:0;background:transparent;z-index:auto;padding:0 0 8px}
+  #hub-header #menu a.active:after{top:auto;bottom:0}
+}
+html.large-type #hub-header .headerRow{grid-template-columns:minmax(0,1fr) max-content}
+html.large-type #hub-header .tools{grid-area:1/2/2/3}
+html.large-type #hub-header #menu{
+  grid-area:2/1/3/-1;position:static;inset:auto;z-index:auto;width:auto;min-height:0;
+  display:flex;flex-wrap:wrap;justify-content:center;column-gap:12px;row-gap:0;padding:0 0 8px;border:0;background:transparent;
+}
+html.large-type #hub-header #menu a{flex-direction:row;gap:6px;padding:6px;white-space:nowrap;overflow-wrap:normal}
+html.large-type #hub-header #menu a.active:after{top:auto;bottom:0;left:0;right:0;width:100%}
+html.large-type #hub-header #menu .wide{display:none}
+html.large-type #hub-header #menu svg,html.large-type #hub-header #menu .mob{display:block}
