@@ -1,151 +1,140 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="Interactive, chapter-by-chapter revision for ICT600 Web Technology and Application.">
-  <title>ICT600 Revision Hub</title>
-  <link rel="manifest" href="manifest.webmanifest?release=12">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?release=12">
-  <script defer src="data/questions.js?release=12"></script>
-  <script defer src="assets/engine.js?release=12"></script>
-  <script defer src="assets/app.js?release=12"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="ICT600 Revision Hub home">
-      <span class="brand-mark" aria-hidden="true">600</span>
-      <span><strong>ICT600</strong><small>Revision Hub</small></span>
-    </a>
-    <nav class="top-actions" aria-label="App actions">
-      <span id="connectionBadge" class="status-badge">Checking…</span>
-      <button id="installButton" class="button ghost compact" type="button" hidden>Install</button>
-      <button id="openSettings" class="icon-button" type="button" aria-label="Open progress settings">⋯</button>
-    </nav>
-  </header>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><title>Lecture notes · ICT600</title>
+<link rel="stylesheet" href="assets/hub.css?release=14"><link rel="manifest" href="manifest.webmanifest?release=14"><link rel="icon" href="favicon.svg"><meta name="theme-color" content="#f6f8f9"></head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap headerRow">
+<a class="brand" href="#notes" aria-label="ICT600 Revision Hub, lecture notes"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><path fill="var(--accent)" d="M2 8.5Q10 7 18.2 12v23Q10 30 2 31Z"/><path fill="#32B994" d="M38 8.5Q30 7 21.8 12v23Q30 30 38 31Z"/><path fill="#F5B356" d="M21.8 4 32 1v6q-6 1-10.2 3Z"/><path d="m12 16-5 3 5 5M28 16l5 3-5 5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ICT600<small>Revision Hub</small></span></a>
+<nav aria-label="Study sections" id="menu"></nav>
+<div class="tools"><button id="theme" class="ico"></button><button id="help" class="ico"></button></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1"></main>
+<dialog id="dialog" aria-labelledby="dt"></dialog><div role="status" id="toast"></div>
+<template id="art"><svg xmlns="http://www.w3.org/2000/svg" class="art" aria-hidden="true" viewBox="0 0 490 245" fill="none">
+<defs><pattern id="d" patternUnits="userSpaceOnUse" width="15" height="15"><circle cx="1.3" cy="1.3" r="1" fill="#91f9d3" opacity=".28"/></pattern>
+<linearGradient id="code" x1="0" y1="0" x2=".92" y2="1"><stop stop-color="#225858"/><stop offset="1" stop-color="#103942"/></linearGradient></defs>
+<path fill="url(#d)" d="M5 33h135v111H5zm360 64h125v136H365z"/>
+<g stroke="#62C4AC" opacity=".42"><circle cx="250" cy="119" r="179"/><circle cx="250" cy="119" r="153"/><ellipse cx="243" cy="131" rx="229" ry="66" transform="rotate(-14 243 131)"/></g>
+<g transform="translate(197 18) rotate(9 102 84)">
+<rect x="1" y="7" width="203" height="157" rx="12" fill="#0A363A" stroke="#0A363A" stroke-width="4"/>
+<rect width="203" height="157" rx="12" fill="#B3EBD3" stroke="#0E3739" stroke-width="2.8"/>
+<path d="M0 29h203" stroke="#0E3739" stroke-width="2.6"/><g fill="#176962"><circle cx="15" cy="15" r="3.5"/><circle cx="27" cy="15" r="3.5"/><circle cx="39" cy="15" r="3.5"/></g>
+<rect x="15" y="41" width="173" height="57" rx="6" fill="#FBF8E9"/>
+<path d="m100 98 47-43 41 37v6" fill="#5CBA99"/><circle cx="167" cy="57" r="8" fill="#F5BA5C"/>
+<path d="m16 113h173m-173 14h159m-159 14h130" stroke="#60B79F" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(106 55) rotate(-8 108 70)">
+<rect x="-3" y="7" width="225" height="149" rx="14" fill="#092C37" stroke="#082E30" stroke-width="3"/>
+<rect width="225" height="149" rx="13" fill="#FFFBF0" stroke="#093638" stroke-width="3"/>
+<path d="M2 30H223" stroke="#153537" stroke-width="2"/>
+<circle cx="17" cy="16" r="4" fill="#F4735E"/><circle cx="32" cy="16" r="4" fill="#F5BB5E"/><circle cx="47" cy="16" r="4" fill="#29BB92"/>
+<rect x="73" y="11" width="136" height="9" rx="4.5" fill="#DAE6DF"/>
+<rect x="11" y="41" width="203" height="97" rx="6" fill="url(#code)"/>
+<g stroke-linecap="round" stroke-width="5">
+<path d="M43 59h24m-24 63h24m-7-21h39" stroke="#FFA986"/>
+<path d="M80 59h37M59 80h24m30 21h37" stroke="#98EAC6"/>
+<path d="M98 80h64m-81 42h24" stroke="#FFCF78"/>
+<path d="M27 59h2m-2 21h2m-2 21h2m-2 21h2" stroke="#74A49F"/></g></g>
+<g transform="translate(70 41)rotate(-10)"><rect width="65" height="53" rx="12" y="5" fill="#16383A" stroke="#12383A" stroke-width="3"/><rect width="65" height="53" rx="12" fill="#FFBE63" stroke="#153C39" stroke-width="3"/><path d="m21 18-9 8 9 8m23-16 9 8-9 8m-15 5 7-26" stroke="#073E40" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="m302 144 58 30-22 6 16 26-15 9-15-27-14 16Z" fill="#FFFCF3" stroke="#0B3436" stroke-width="4" stroke-linejoin="round"/>
+<path d="m22 159 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#F9BB60"/>
+<path d="m431 22 4 15 15 4-15 5-4 15-5-15-15-5 15-4Z" fill="#B2F4CC"/>
+<path d="M416 176v23m-11-11h22M170 14v13m-7-6h14" stroke="#FFCC78" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</template>
+<template id="licence">Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
-  <main id="main">
-    <section id="dashboard" class="view shell" aria-labelledby="dashboardTitle">
-      <div class="intro-panel">
-        <div>
-          <p class="eyebrow">Lecture exit ticket</p>
-          <h1 id="dashboardTitle">Turn today’s chapter into active recall.</h1>
-          <p>Choose a chapter, answer a short mix of questions, then compare subjective and coding responses against a guided marking checklist.</p>
-        </div>
-        <div class="overall-progress" aria-live="polite">
-          <span id="masteryNumber">0</span>
-          <small>unique activities mastered</small>
-        </div>
-      </div>
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
 
-      <section aria-labelledby="modeTitle">
-        <div class="section-heading">
-          <div><p class="eyebrow">Step 1</p><h2 id="modeTitle">Choose a review style</h2></div>
-          <p id="modeDescription" class="muted">A balanced 8–12 minute recap for the end of class.</p>
-        </div>
-        <p class="shared-pool-note"><strong>One shared question pool:</strong> every style reuses the chapter’s six activities. The style changes the selection and order, while chapter mastery remains shared.</p>
-        <div id="modePicker" class="mode-grid" role="radiogroup" aria-label="Review style">
-          <button class="mode-card selected" data-mode="wrap" role="radio" aria-checked="true" type="button"><span>Lecture wrap-up</span><small>Same pool · all 6 in chapter order</small></button>
-          <button class="mode-card" data-mode="quick" role="radio" aria-checked="false" type="button"><span>Quick recall</span><small>Same pool · objective subset</small></button>
-          <button class="mode-card" data-mode="guided" role="radio" aria-checked="false" type="button"><span>Guided practice</span><small>Same pool · explain and code</small></button>
-          <button class="mode-card" data-mode="challenge" role="radio" aria-checked="false" type="button"><span>Full challenge</span><small>Same pool · all 6 shuffled</small></button>
-        </div>
-      </section>
 
-      <section id="resumePanel" class="resume-panel" aria-labelledby="resumeTitle" hidden>
-        <div>
-          <p class="eyebrow">Unfinished review</p>
-          <h2 id="resumeTitle">Continue where you stopped</h2>
-          <p id="resumeDescription"></p>
-        </div>
-        <div class="resume-actions">
-          <button id="resumeSession" class="button primary" type="button">Resume session</button>
-          <button id="restartSession" class="button secondary" type="button">Start this session again</button>
-        </div>
-      </section>
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
 
-      <section aria-labelledby="chapterTitle">
-        <div class="section-heading">
-          <div><p class="eyebrow">Step 2</p><h2 id="chapterTitle">Select today’s chapter</h2></div>
-          <p class="muted">Chapter mastery is shared across all review styles and stays on this device.</p>
-        </div>
-        <div id="chapterGrid" class="chapter-grid"></div>
-      </section>
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
 
-      <section class="resource-promo flashcard-promo" aria-labelledby="flashcardPromoTitle">
-        <div>
-          <p class="eyebrow">Memory lab</p>
-          <h2 id="flashcardPromoTitle">Remember more with 225 colour-coded flashcards.</h2>
-          <p>Review definitions, comparisons, processes, code patterns and security habits. Each chapter has 25 cards, with a separate remembered/learning tracker that does not change activity mastery.</p>
-        </div>
-        <a class="button primary" href="flashcards.html?release=12">Study flashcards</a>
-      </section>
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
 
-      <section class="resource-promo" aria-labelledby="examPrepTitle">
-        <div>
-          <p class="eyebrow">Exam preparation library</p>
-          <h2 id="examPrepTitle">Practise from 11 complete past-paper sets.</h2>
-          <p>Open a question paper and attempt it under timed conditions, then reveal its corrected student scheme. The collection covers seven final examinations and four Test 1 sessions.</p>
-        </div>
-        <a class="button primary" href="exams.html">Browse past papers</a>
-      </section>
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
 
-      <section class="how-panel" aria-labelledby="howTitle">
-        <div><p class="eyebrow">Built for subjective assessment</p><h2 id="howTitle">Practice the thinking, not just the final words.</h2></div>
-        <ol>
-          <li><strong>Answer first.</strong><span>Commit to your own explanation or code.</span></li>
-          <li><strong>Reveal the model.</strong><span>Compare against a verified response and checklist.</span></li>
-          <li><strong>Rate honestly.</strong><span>Mark it Got it, Almost, or Review to shape your next session.</span></li>
-        </ol>
-      </section>
-    </section>
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
 
-    <section id="sessionView" class="view shell narrow" hidden aria-labelledby="sessionTitle">
-      <div class="session-top">
-        <button id="exitSession" class="button ghost compact" type="button">← Exit</button>
-        <div class="session-position"><span id="sessionCounter"></span><div class="progress-track"><span id="sessionProgress"></span></div></div>
-      </div>
-      <article id="questionCard" class="question-card">
-        <header class="question-meta"><span id="questionChapter"></span><span id="questionType"></span><span id="questionDifficulty"></span></header>
-        <h1 id="sessionTitle"></h1>
-        <form id="answerForm" novalidate></form>
-        <div id="feedback" class="feedback" hidden aria-live="polite"></div>
-        <footer id="questionActions" class="question-actions"></footer>
-      </article>
-    </section>
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
 
-    <section id="resultView" class="view shell narrow" hidden aria-labelledby="resultTitle">
-      <article class="result-card">
-        <div id="resultIcon" class="result-icon" aria-hidden="true">✓</div>
-        <p class="eyebrow">Session complete</p>
-        <h1 id="resultTitle">Nice work.</h1>
-        <p id="resultSummary" class="result-summary"></p>
-        <div id="resultMetrics" class="result-metrics"></div>
-        <div id="reviewList" class="review-list"></div>
-        <div class="result-actions">
-          <button id="retryMissed" class="button primary" type="button">Retry review items</button>
-          <button id="backHome" class="button secondary" type="button">Choose another chapter</button>
-          <button id="shareResult" class="button ghost" type="button">Share this chapter</button>
-        </div>
-      </article>
-    </section>
-  </main>
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
 
-  <dialog id="settingsDialog" class="settings-dialog">
-    <form method="dialog">
-      <div class="dialog-heading"><div><p class="eyebrow">Your device</p><h2>Progress & offline use</h2></div><button class="icon-button" value="close" aria-label="Close">×</button></div>
-      <p>Your answers and progress are stored only in this browser. Install the app for faster access and offline revision after the first visit.</p>
-      <div class="dialog-actions">
-        <button id="exportProgress" class="button secondary" type="button">Export progress</button>
-        <button id="resetProgress" class="button danger" type="button">Reset progress</button>
-      </div>
-      <p class="tiny muted">Question set <span id="dataVersion"></span></p>
-    </form>
-  </dialog>
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
 
-  <noscript><p class="noscript">JavaScript is required for the interactive revision activities.</p></noscript>
-</body>
-</html>
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</template>
+
+<script defer src="assets/hub.js?release=14"></script>
+</body></html>

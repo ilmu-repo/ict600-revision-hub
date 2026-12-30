@@ -63,5 +63,24 @@ test("computes latest outcome per activity", () => {
     { id: "a", chapter: 1, correct: false }, { id: "a", chapter: 1, correct: true },
     { id: "b", chapter: 1, rating: 1 }, { id: "b", chapter: 1, rating: 2 }
   ];
-  assert.deepEqual(engine.computeChapterStats(history, 1), { attempted: 2, mastered: 2, accuracy: 100, guidedAverage: 100 });
+  assert.deepEqual(engine.computeChapterStats(history, 1), { attempted: 2, mastered: 1, reviewed: 1, accuracy: 100, guidedAverage: 100 });
+});
+test("marks JavaScript property spelling exactly and SQL keywords case-insensitively", () => {
+ const js={type:"fill",answers:["textContent"],caseSensitive:true};
+ assert.equal(engine.scoreAutomatic(js,"textcontent").correct,false);
+ assert.equal(engine.scoreAutomatic(js,"TextContent").correct,false);
+ assert.equal(engine.scoreAutomatic(js," textContent ").correct,true);
+ const sql={type:"fill",answers:["AUTO_INCREMENT"]};
+ assert.equal(engine.scoreAutomatic(sql,"auto_increment").correct,true);
+ assert.equal(engine.scoreAutomatic(sql,"auto increment").correct,false);
+ assert.equal(engine.scoreAutomatic(sql,"autoincrement").correct,false);
+ assert.equal(engine.scoreAutomatic({type:"mcq",answer:0},null).correct,false);
+ assert.equal(engine.scoreAutomatic({type:"order",answer:[0,1]},[0,1,1]).correct,false);
+});
+test("restores a draft without treating it as a checked answer", () => {
+ const a={id:"a",chapter:1,type:"code"}, live={chapterId:1,mode:"wrap",items:[a],index:0,response:"let result = 4;",outcomes:[]};
+ const restored=engine.restoreSessionSnapshot(engine.createSessionSnapshot(live,0),[a]);
+ assert.equal(restored.response,"let result = 4;");
+ assert.equal(restored.checked,false);
+ assert.equal(engine.computeChapterStats([{id:"a",chapter:1,rating:2}],1).mastered,0);
 });

@@ -121,7 +121,7 @@ window.ICT600_DATA = {
     {
       id: "c3-output-method", chapter: 3, type: "fill", difficulty: "Recall",
       prompt: "For plain text output, complete the safer DOM property: result.____________ = 'Saved';",
-      answers: ["textcontent", "textContent"], answerDisplay: "textContent",
+      answers: ["textContent"], caseSensitive: true, answerDisplay: "textContent",
       explanation: "textContent inserts text without interpreting it as HTML. innerHTML remains valid when markup is intentionally required and trusted.",
       source: "Chapter 3 lecture notes with current safe practice"
     },
@@ -262,7 +262,7 @@ window.ICT600_DATA = {
     {
       id: "c6-key", chapter: 6, type: "fill", difficulty: "Recall",
       prompt: "Complete the MySQL identifier definition: student_id INT __________ PRIMARY KEY",
-      answers: ["auto_increment", "auto increment", "autoincrement"], answerDisplay: "AUTO_INCREMENT",
+      answers: ["AUTO_INCREMENT"], answerDisplay: "AUTO_INCREMENT",
       explanation: "AUTO_INCREMENT asks MySQL to generate the next identifier value.",
       source: "Corrected final-exam DDL scheme"
     },

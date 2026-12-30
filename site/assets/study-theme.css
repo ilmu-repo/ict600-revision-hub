@@ -1,0 +1,36 @@
+@media(min-width:901px){.topbar{padding-inline:max(4%,calc((100% - 1180px)/2))}}.hub-nav{position:sticky;top:70px;z-index:19;display:flex;justify-content:center;gap:clamp(14px,5vw,60px);background:var(--surface);border-bottom:1px solid var(--line);padding:9px 10px}.hub-nav a{min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-weight:700;font-size:.94rem}.hub-nav a[aria-current]{color:var(--mint);border-bottom:3px solid var(--mint)}.theme-toggle{width:44px;min-height:44px;font-size:1.15rem;flex:none}.shell{padding-bottom:100px}.chapter-card,.resource-promo,.choice,.flash-card,.exam-card{min-width:0}body{overflow-wrap:anywhere}.flash-card,.question-card{overflow-wrap:anywhere}textarea,pre{max-width:100%}
+@media(max-width:900px){.hub-nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:8px 3px max(8px,env(safe-area-inset-bottom));z-index:25}.hub-nav a{padding:4px;font-size:clamp(.67rem,2.4vw,.85rem);text-align:center}.shell{padding-bottom:115px}}
+:root:not(.dark){color-scheme:light;--ink:#162f3c;--muted:#526877;--bg:#f6f8f9;--surface:#fff;--surface-2:#edf3f4;--line:#d5e2e3;--cyan:#335dba;--mint:#006e60;--amber:#905400;--rose:#a32943;--shadow:0 5px 20px #183e4910;--radius:17px}
+:root:not(.dark) body{background:var(--bg);color:var(--ink)}
+:root:not(.dark) .topbar,:root:not(.dark) .focus-topbar{background:var(--surface);border-color:var(--line)}
+:root:not(.dark) .intro-panel,:root:not(.dark) .flash-intro,:root:not(.dark) .exam-intro{background:linear-gradient(115deg,#0a343b,#0b6255);color:#fff}
+:root:not(.dark) :is(.intro-panel,.flash-intro,.exam-intro) p,:root:not(.dark) :is(.intro-panel,.flash-intro,.exam-intro) span{color:#e3f2ed}
+:root:not(.dark) :is(.intro-panel,.flash-intro,.exam-intro) .eyebrow{color:#a0ecd5}
+:root:not(.dark) :is(.intro-panel,.flash-intro,.exam-intro) strong{color:#fff}
+:root:not(.dark) :is(.mode-card,.chapter-card,.resource-promo,.how-panel,.resume-panel,.question-card,.result-card,.exam-card,.download-panel,.memory-key,.flash-filter-panel,.flash-launch,.flash-chapter-card,.flash-card,.rating-actions,.rating-button,.review-item,.choice,.order-tile,.text-input,.answer-area,.exam-actions details,.settings-dialog,.filter-chip,.flash-stat-grid>div,.overall-progress,.metric){background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
+:root:not(.dark) :is(.mode-card.selected,.chapter-card:hover,.choice.selected,.flash-chapter-card.selected,.filter-chip.selected){background:#e2f5ee;border-color:#006e60}
+:root:not(.dark) :is(.button.primary){background:#006e60;color:white}
+:root:not(.dark) :is(.button.secondary,.button.ghost,.icon-button,.reset-order){color:#006e60;background:var(--surface);border-color:var(--line)}
+:root:not(.dark) :is(.button.danger){color:#a32943}
+:root:not(.dark) :is(.choice-marker,.exam-actions summary,.reference-note span,.rating-actions>p,.flash-answer){color:var(--ink)}
+:root:not(.dark) .reference-note strong{color:#815000}
+:root:not(.dark) .flash-card{background:var(--surface);border-top-color:var(--card-accent)}
+:root:not(.dark) .flash-card .category-badge,:root:not(.dark) .flash-prompt-label{color:color-mix(in srgb,var(--card-accent),#122d35 47%)}
+:root:not(.dark) .rating-button.selected,:root:not(.dark) .choice.correct{border-color:#006e60;background:#e2f5ee}
+:root:not(.dark) .choice.incorrect{border-color:#a32943;background:#fbe8ec}
+:root:not(.dark) .flash-answer,:root:not(.dark) .flash-front{color:var(--ink)}
+:root:not(.dark) .answer-area.code-input,:root:not(.dark) .model-answer,:root:not(.dark) .flash-example{background:#132438;color:#e5f3ff}
+:root:not(.dark) .overall-progress span,:root:not(.dark) .flash-stat-grid strong{color:#006e60}
+:root:not(.dark) .overall-progress small,:root:not(.dark) .flash-stat-grid span{color:var(--muted)}
+:root:not(.dark) .flashcard-focus-page{background:var(--bg)}
+
+/* Accessible light theme for legacy practice and flashcard components. */
+:root:not(.dark) .flash-chapter-button{background:var(--surface);color:var(--ink);border-color:var(--line)}
+:root:not(.dark) .flash-chapter-button:hover,:root:not(.dark) .flash-chapter-button.selected,:root:not(.dark) .mode-card:hover{background:#e2f5ee;border-color:#006e60}
+:root:not(.dark) .chapter-memory{color:#006e60}
+:root:not(.dark) .memory-key-item{color:var(--ink);border-color:color-mix(in srgb,var(--key-colour),#556977 32%)}
+:root:not(.dark) .memory-key-item b,:root:not(.dark) .filter-chip b{color:color-mix(in srgb,var(--key-colour,var(--chip-colour)),#142d38 65%)}
+:root:not(.dark) .flash-toolbar .active{background:#fff4d8;color:#815000}
+:root:not(.dark) .mini-track,:root:not(.dark) .progress-track{background:#dce7e8}
+:root:not(.dark) .overall-progress,:root:not(.dark) .flash-stat-grid>div{border-radius:14px;background:#fffc;padding:1rem}
+:root:not(.dark) .reference-note{background:#fff7e5;color:var(--ink)}

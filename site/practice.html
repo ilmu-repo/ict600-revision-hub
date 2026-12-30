@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8f9">
+  <meta name="description" content="Interactive, chapter-by-chapter revision for ICT600 Web Technology and Application.">
+  <title>ICT600 Revision Hub</title>
+  <link rel="manifest" href="manifest.webmanifest?release=14">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?release=14">
+  <script defer src="data/questions.js?release=14"></script>
+  <script defer src="assets/engine.js?release=14"></script>
+  <script defer src="assets/app.js?release=14"></script>
+<link rel="stylesheet" href="assets/study-theme.css?release=14"><script defer src="assets/study-theme.js?release=14"></script></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="ICT600 Revision Hub home">
+      <svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><path fill="var(--mint)" d="M2 8.5Q10 7 18.2 12v23Q10 30 2 31Z"/><path fill="#32B994" d="M38 8.5Q30 7 21.8 12v23Q30 30 38 31Z"/><path fill="#F5B356" d="M21.8 4 32 1v6q-6 1-10.2 3Z"/><path d="m12 16-5 3 5 5M28 16l5 3-5 5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>ICT600</strong><small>Revision Hub</small></span>
+    </a>
+    <nav class="top-actions" aria-label="App actions">
+      <span id="connectionBadge" class="status-badge">Checking…</span>
+      <button id="installButton" class="button ghost compact" type="button" hidden>Install</button>
+      <button id="openSettings" class="icon-button" type="button" aria-label="Open progress settings">⋯</button>
+    </nav>
+  </header><nav class="hub-nav" aria-label="Study sections"><a href="index.html#notes">Notes</a><a href="index.html#labs">Labs</a><a href="index.html#practice" aria-current="page">Practice</a><a href="index.html#papers">Papers</a><a href="index.html#assess">Assessments</a></nav>
+
+  <main id="main">
+    <section id="dashboard" class="view shell" aria-labelledby="dashboardTitle">
+      <div class="intro-panel">
+        <div>
+          <p class="eyebrow">Interactive practice</p>
+          <h1 id="dashboardTitle">Practice by chapter</h1>
+          <p>Choose a chapter, answer a short mix of questions, then compare subjective and coding responses against a guided marking checklist.</p>
+        </div>
+        <div class="overall-progress" aria-live="polite">
+          <span id="masteryNumber">0</span>
+          <small>activities checked correct</small>
+        </div>
+      </div>
+
+      <section aria-labelledby="modeTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">Step 1</p><h2 id="modeTitle">Choose a review style</h2></div>
+          <p id="modeDescription" class="muted">A balanced 8–12 minute recap for the end of class.</p>
+        </div>
+        <p class="shared-pool-note"><strong>One shared question pool:</strong> every style reuses the chapter’s six activities. The style changes the selection and order, while progress remains shared.</p>
+        <div id="modePicker" class="mode-grid" role="radiogroup" aria-label="Review style">
+          <button class="mode-card selected" data-mode="wrap" role="radio" aria-checked="true" type="button"><span>Lecture wrap-up</span><small>Same pool · all 6 in chapter order</small></button>
+          <button class="mode-card" data-mode="quick" role="radio" aria-checked="false" type="button"><span>Quick recall</span><small>Same pool · objective subset</small></button>
+          <button class="mode-card" data-mode="guided" role="radio" aria-checked="false" type="button"><span>Guided practice</span><small>Same pool · explain and code</small></button>
+          <button class="mode-card" data-mode="challenge" role="radio" aria-checked="false" type="button"><span>Full challenge</span><small>Same pool · all 6 shuffled</small></button>
+        </div>
+      </section>
+
+      <section id="resumePanel" class="resume-panel" aria-labelledby="resumeTitle" hidden>
+        <div>
+          <p class="eyebrow">Unfinished review</p>
+          <h2 id="resumeTitle">Continue where you stopped</h2>
+          <p id="resumeDescription"></p>
+        </div>
+        <div class="resume-actions">
+          <button id="resumeSession" class="button primary" type="button">Resume session</button>
+          <button id="restartSession" class="button secondary" type="button">Start this session again</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="chapterTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">Step 2</p><h2 id="chapterTitle">Choose a chapter</h2></div>
+          <p class="muted">Progress is shared across all review styles and stays on this device.</p>
+        </div>
+        <div id="chapterGrid" class="chapter-grid"></div>
+      </section>
+
+      <section class="resource-promo flashcard-promo" aria-labelledby="flashcardPromoTitle">
+        <div>
+          <p class="eyebrow">Memory lab</p>
+          <h2 id="flashcardPromoTitle">Remember more with 225 colour-coded flashcards.</h2>
+          <p>Review definitions, comparisons, processes, code patterns and security habits. Each chapter has 25 cards, with a separate remembered/learning tracker that does not change activity mastery.</p>
+        </div>
+        <a class="button primary" href="flashcards.html?release=14">Study flashcards</a>
+      </section>
+
+      <section class="resource-promo" aria-labelledby="examPrepTitle">
+        <div>
+          <p class="eyebrow">Exam preparation library</p>
+          <h2 id="examPrepTitle">Practise from 11 complete past-paper sets.</h2>
+          <p>Open a question paper and attempt it under timed conditions, then reveal its corrected student scheme. The collection covers seven final examinations and four Test 1 sessions.</p>
+        </div>
+        <a class="button primary" href="index.html#papers">Browse past papers</a>
+      </section>
+
+      <section class="how-panel" aria-labelledby="howTitle">
+        <div><p class="eyebrow">Built for subjective assessment</p><h2 id="howTitle">Practice the thinking, not just the final words.</h2></div>
+        <ol>
+          <li><strong>Answer first.</strong><span>Commit to your own explanation or code.</span></li>
+          <li><strong>Reveal the model.</strong><span>Compare against a verified response and checklist.</span></li>
+          <li><strong>Self-review.</strong><span>Mark it Got it, Almost, or Review to shape your next session.</span></li>
+        </ol>
+      </section>
+    </section>
+
+    <section id="sessionView" class="view shell narrow" hidden aria-labelledby="sessionTitle">
+      <div class="session-top">
+        <button id="exitSession" class="button ghost compact" type="button">← Exit</button>
+        <div class="session-position"><span id="sessionCounter"></span><div class="progress-track"><span id="sessionProgress"></span></div></div>
+      </div>
+      <article id="questionCard" class="question-card">
+        <header class="question-meta"><span id="questionChapter"></span><span id="questionType"></span><span id="questionDifficulty"></span></header>
+        <h1 id="sessionTitle"></h1>
+        <form id="answerForm" novalidate></form>
+        <div id="feedback" class="feedback" hidden aria-live="polite"></div>
+        <footer id="questionActions" class="question-actions"></footer>
+      </article>
+    </section>
+
+    <section id="resultView" class="view shell narrow" hidden aria-labelledby="resultTitle">
+      <article class="result-card">
+        <div id="resultIcon" class="result-icon" aria-hidden="true">✓</div>
+        <p class="eyebrow">Session complete</p>
+        <h1 id="resultTitle">Nice work.</h1>
+        <p id="resultSummary" class="result-summary"></p>
+        <div id="resultMetrics" class="result-metrics"></div>
+        <div id="reviewList" class="review-list"></div>
+        <div class="result-actions">
+          <button id="retryMissed" class="button primary" type="button">Retry review items</button>
+          <button id="backHome" class="button secondary" type="button">Return to practice</button>
+          <button id="shareResult" class="button ghost" type="button">Share this chapter</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">Your device</p><h2>Progress & offline use</h2></div><button class="icon-button" value="close" aria-label="Close">×</button></div>
+      <p>Your answers and progress are stored only in this browser. Install the app for faster access and offline revision after the first visit.</p>
+      <div class="dialog-actions">
+        <button id="exportProgress" class="button secondary" type="button">Export progress</button>
+        <button id="resetProgress" class="button danger" type="button">Reset progress</button>
+      </div>
+      <p class="tiny muted">Question set <span id="dataVersion"></span></p>
+    </form>
+  </dialog>
+
+  <noscript><p class="noscript">JavaScript is required for the interactive revision activities.</p></noscript>
+</body>
+</html>

@@ -1,22 +1,28 @@
-const RELEASE = "12";
+const RELEASE = "14";
 const CACHE_PREFIX = "ict600-revision-v";
 const CACHE = `${CACHE_PREFIX}${RELEASE}`;
 const RETAIN_RELEASES = 3;
 const CORE = [
   "./",
   "./index.html",
+  "./practice.html",
+  "./paper-library.html",
+  "./assets/hub.js?release=14",
+  "./assets/hub.css?release=14",
+  "./assets/study-theme.js?release=14",
+  "./assets/study-theme.css?release=14",
   "./exams.html",
   "./flashcards.html",
   "./flashcard-study.html",
-  "./assets/styles.css?release=12",
-  "./assets/engine.js?release=12",
-  "./assets/app.js?release=12",
-  "./assets/flashcard-engine.js?release=12",
-  "./assets/flashcard-setup.js?release=12",
-  "./assets/flashcard-study.js?release=12",
-  "./data/questions.js?release=12",
-  "./data/flashcards.js?release=12",
-  "./manifest.webmanifest?release=12",
+  "./assets/styles.css?release=14",
+  "./assets/engine.js?release=14",
+  "./assets/app.js?release=14",
+  "./assets/flashcard-engine.js?release=14",
+  "./assets/flashcard-setup.js?release=14",
+  "./assets/flashcard-study.js?release=14",
+  "./data/questions.js?release=14",
+  "./data/flashcards.js?release=14",
+  "./manifest.webmanifest?release=14",
   "./favicon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
@@ -104,6 +110,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (/\/api\//.test(url.pathname) || url.pathname.endsWith("/lecturer.html")) return;
 
   const isReleaseAsset = url.searchParams.has("release") ||
     (!url.search && /\/(?:assets|data)\//.test(url.pathname));

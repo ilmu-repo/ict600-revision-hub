@@ -29,15 +29,16 @@
 
     let correct = false;
     if (activity.type === "mcq") {
-      correct = Number(response) === Number(activity.answer);
+      correct = (typeof response === "number" || (typeof response === "string" && /^\d+$/.test(response))) && Number(response) === Number(activity.answer);
     } else if (activity.type === "multi" || activity.type === "order") {
-      correct = sameIndexSet(response, activity.answer);
+      correct = Array.isArray(response) && response.length === activity.answer.length && sameIndexSet(response, activity.answer);
       if (activity.type === "order" && correct) {
         correct = response.every((item, index) => Number(item) === Number(activity.answer[index]));
       }
     } else if (activity.type === "fill") {
       const accepted = Array.isArray(activity.answers) ? activity.answers : [activity.answer];
-      correct = accepted.some((answer) => normalizeText(answer) === normalizeText(response));
+      const norm = activity.caseSensitive ? value => String(value ?? "").trim() : normalizeText;
+      correct = accepted.some((answer) => norm(answer) === norm(response));
     }
 
     return { gradable: true, correct };
@@ -97,6 +98,7 @@
       itemIds: session.items.map((item) => item.id),
       index,
       outcomes: Array.isArray(session.outcomes) ? session.outcomes : [],
+      draft: index === session.index ? session.response : null,
       startedAt: session.startedAt || new Date().toISOString()
     };
   }
@@ -116,7 +118,8 @@
       items,
       index,
       outcomes: Array.isArray(snapshot.outcomes) ? snapshot.outcomes : [],
-      response: null,
+      response: snapshot.draft ?? null,
+      restored: true,
       checked: false,
       startedAt: snapshot.startedAt || new Date().toISOString()
     };
@@ -129,12 +132,12 @@
     const latest = [...latestByActivity.values()];
     const auto = latest.filter((item) => typeof item.correct === "boolean");
     const guided = latest.filter((item) => Number.isFinite(item.rating));
-    const mastered = latest.filter((item) => item.correct === true || item.rating === 2).length;
+    const mastered = latest.filter((item) => item.correct === true).length;
     const accuracy = auto.length ? Math.round((auto.filter((item) => item.correct).length / auto.length) * 100) : null;
     const guidedAverage = guided.length
       ? Math.round((guided.reduce((sum, item) => sum + item.rating, 0) / (guided.length * 2)) * 100)
       : null;
-    return { attempted: latest.length, mastered, accuracy, guidedAverage };
+    return { attempted: latest.length, mastered, reviewed: guided.length, accuracy, guidedAverage };
   }
 
   return {

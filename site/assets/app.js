@@ -45,7 +45,7 @@
   }
 
   function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) { els.connection.textContent = "Progress not saved"; els.connection.style.display = "inline"; }
   }
 
   function escapeHtml(value) {
@@ -79,6 +79,7 @@
     if (saved.history.length > 1000) saved.history = saved.history.slice(-1000);
     if (typeof outcome.correct === "boolean") setMissed(activity.id, !outcome.correct);
     if (Number.isFinite(outcome.rating)) setMissed(activity.id, outcome.rating < 2);
+    if (outcome.read) setMissed(activity.id, true);
     saveProgress();
   }
 
@@ -130,7 +131,7 @@
       return `<button class="chapter-card" type="button" data-chapter="${chapter.id}" style="--chapter-accent:${chapter.accent}">
         ${missed ? `<span class="retry-chip">${missed} to review</span>` : ""}
         <div><span class="chapter-number">CHAPTER ${chapter.id}</span><h3>${escapeHtml(chapter.title)}</h3><p>${escapeHtml(chapter.summary)}</p></div>
-        <div class="chapter-progress"><div><span>${stats.mastered} of ${total} unique activities mastered</span><span>${percent}% chapter mastery</span></div><div class="mini-track"><span style="width:${percent}%"></span></div></div>
+        <div class="chapter-progress"><div><span>${stats.mastered} checked correct · ${stats.reviewed} self-reviewed</span><span>${percent}% of all activities</span></div><div class="mini-track"><span style="width:${percent}%"></span></div></div>
       </button>`;
     }).join("");
     renderResumePanel();
@@ -173,7 +174,9 @@
   function renderQuestion() {
     const activity = currentActivity();
     const chapter = chapterById(activity.chapter);
-    session.response = activity.type === "multi" ? [] : activity.type === "order" ? [] : null;
+    const draft=session.restored ? session.response : null;
+    session.restored=false;
+    session.response = draft ?? (activity.type === "multi" || activity.type === "order" ? [] : null);
     session.checked = false;
     els.sessionCounter.textContent = `Question ${session.index + 1} of ${session.items.length}`;
     els.sessionProgress.style.width = `${(session.index / session.items.length) * 100}%`;
@@ -187,6 +190,15 @@
     els.answerForm.innerHTML = answerMarkup(activity);
     els.actions.innerHTML = actionMarkup(activity);
     bindQuestionControls(activity);
+    if (draft !== null) {
+      if (activity.type === "order") renderOrder(activity);
+      else if (activity.type === "fill") $("#fillAnswer").value = draft;
+      else if (activity.type === "code" || activity.type === "short") $("#guidedAnswer").value = draft;
+      else els.answerForm.querySelectorAll("[data-choice]").forEach(button => {
+        const selected = Array.isArray(draft) ? draft.includes(Number(button.dataset.choice)) : Number(button.dataset.choice) === draft;
+        button.classList.toggle("selected", selected);button.setAttribute("aria-pressed",String(selected));
+      });
+    }
     const focusTarget = els.answerForm.querySelector("input, textarea, button");
     if (focusTarget) focusTarget.focus({ preventScroll: true });
   }
@@ -231,6 +243,7 @@
         button.classList.toggle("selected", selected.has(index));
         button.setAttribute("aria-pressed", String(selected.has(index)));
       }
+      saveSessionCheckpoint(session.index);
     }));
 
     if (activity.type === "order") bindOrderControls(activity);
@@ -239,8 +252,13 @@
     const reveal = $("#revealModel");
     if (reveal) reveal.addEventListener("click", () => revealGuided(activity));
     const reset = $("#resetOrder");
-    if (reset) reset.addEventListener("click", () => { session.response = []; renderOrder(activity); });
-    els.answerForm.addEventListener("submit", (event) => event.preventDefault());
+    if (reset) reset.addEventListener("click", () => { session.response = []; renderOrder(activity); saveSessionCheckpoint(session.index); });
+    els.answerForm.onsubmit = event => event.preventDefault();
+    els.answerForm.oninput = event => {
+      if (!session.checked && ["fillAnswer","guidedAnswer"].includes(event.target.id)) {
+        session.response=event.target.value;saveSessionCheckpoint(session.index);
+      }
+    };
     const fill = $("#fillAnswer");
     if (fill) fill.addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); checkAutomatic(activity); } });
   }
@@ -250,13 +268,13 @@
       const tile = event.target.closest("[data-order]");
       if (!tile || session.checked) return;
       session.response.push(Number(tile.dataset.order));
-      renderOrder(activity);
+      renderOrder(activity); saveSessionCheckpoint(session.index);
     });
     $("#orderAnswer").addEventListener("click", (event) => {
       const tile = event.target.closest("[data-answer-position]");
       if (!tile || session.checked) return;
       session.response.splice(Number(tile.dataset.answerPosition), 1);
-      renderOrder(activity);
+      renderOrder(activity); saveSessionCheckpoint(session.index);
     });
   }
 
@@ -333,6 +351,12 @@
     $("#guidedAnswer").readOnly = true;
     els.feedback.hidden = false;
     els.feedback.innerHTML = `<h2>Compare your response</h2><p>Look for each idea below. Equivalent wording or a different correct coding approach is acceptable.</p><pre class="model-answer"><code>${escapeHtml(activity.model)}</code></pre><ul class="checklist">${activity.checklist.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+    if (activity.type === "code" && answer === String(activity.starter || "").trim()) {
+      session.outcomes.push({id: activity.id, read:true, prompt:activity.prompt});
+      recordOutcome(activity,{read:true});saveSessionCheckpoint(session.index+1);
+      els.feedback.insertAdjacentHTML("afterbegin","<p><strong>Read only.</strong> You have not changed the starter code. Try solving it yourself next time.</p>");
+      els.actions.innerHTML=nextButtonMarkup();bindNext();return;
+    }
     els.actions.innerHTML = `<div class="rating-row" aria-label="Rate your answer"><button type="button" class="rating-button" data-rating="2"><strong>Got it</strong><small>Met the checklist</small></button><button type="button" class="rating-button" data-rating="1"><strong>Almost</strong><small>One gap</small></button><button type="button" class="rating-button" data-rating="0"><strong>Review</strong><small>Needs another try</small></button></div>`;
     els.actions.querySelectorAll("[data-rating]").forEach((button) => button.addEventListener("click", () => rateGuided(activity, Number(button.dataset.rating))));
   }
@@ -362,18 +386,18 @@
     const guided = session.outcomes.filter((item) => Number.isFinite(item.rating));
     const autoCorrect = automatic.filter((item) => item.correct).length;
     const confident = guided.filter((item) => item.rating === 2).length;
-    const review = session.outcomes.filter((item) => item.correct === false || item.rating < 2);
+    const review = session.outcomes.filter((item) => item.correct === false || item.rating < 2 || item.read);
     saved.activeSession = null;
     saveProgress();
     els.sessionProgress.style.width = "100%";
-    els.resultTitle.textContent = review.length ? "Progress made." : "Chapter cleared.";
+    els.resultTitle.textContent = review.length ? "Progress made." : "Review complete.";
     els.resultSummary.textContent = review.length
       ? `You completed Chapter ${chapter.id}: ${chapter.title}. ${review.length} item${review.length === 1 ? "" : "s"} will stay in your review list.`
       : `You completed Chapter ${chapter.id}: ${chapter.title} with no items left to review.`;
     const metrics = [
       { value: session.items.length, label: "activities completed" },
-      automatic.length ? { value: `${autoCorrect}/${automatic.length}`, label: "automatic answers correct" } : null,
-      guided.length ? { value: `${confident}/${guided.length}`, label: "guided answers mastered" } : null
+      automatic.length ? { value: `${autoCorrect}/${automatic.length}`, label: "checked answers correct" } : null,
+      guided.length ? { value: `${confident}/${guided.length}`, label: "self-rated Got it" } : null
     ].filter(Boolean);
     els.resultMetrics.innerHTML = metrics.map((metric) => `<div class="metric"><strong>${metric.value}</strong><span>${metric.label}</span></div>`).join("");
     els.reviewList.innerHTML = review.length ? `<h2>Review next</h2>${review.map((item) => `<div class="review-item">${escapeHtml(item.prompt)}</div>`).join("")}` : "";
@@ -391,7 +415,7 @@
 
   function updateConnection() {
     const online = navigator.onLine;
-    els.connection.textContent = online ? "Online" : "Offline ready";
+    els.connection.textContent = online ? "Online" : "Offline (cached pages only)";
     els.connection.classList.toggle("offline", !online);
   }
 
@@ -455,7 +479,7 @@
   });
   window.addEventListener("appinstalled", () => { els.install.hidden = true; });
 
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
   updateConnection();
   renderDashboard();
   initialRoute();
