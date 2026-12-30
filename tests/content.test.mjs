@@ -34,7 +34,7 @@ test("every activity contains the fields required by its interaction", () => {
 
 test("offline cache lists existing files", () => {
   const serviceWorker = fs.readFileSync(path.join(root, "site/sw.js"), "utf8");
-  assert.match(serviceWorker, /const RELEASE = "16"/);
+  assert.match(serviceWorker, /const RELEASE = "17"/);
   const match = serviceWorker.match(/const CORE = \[([\s\S]*?)\];/);
   assert.ok(match);
   const files = [...match[1].matchAll(/"\.\/(.*?)"/g)].map((entry) => entry[1].split("?")[0]).filter(Boolean);
@@ -120,16 +120,17 @@ test("past papers provide direct matching document pairs and valid chapter pract
   for (const paper of papers) {
     const question = docs["p" + paper.i].path;
     const scheme = docs["s" + paper.i];
-    assert.equal(scheme.path, question.replace("/Questions/", "/").replace(/-Question\.(pdf|docx)$/, "-Corrected-Student-Scheme.pdf"));
+    assert.equal(scheme.path, question.replace("/Questions/", "/").replace(/-Question\.pdf$/, "-Corrected-Student-Scheme.pdf"));
     for (const resource of [question, scheme.path]) assert.ok(fs.existsSync(path.join(root, "site", resource)), resource);
     pairs.add(question);
     const paperPages = docs["p" + paper.i].pages;
+    assert.ok(question.endsWith(".pdf") && paperPages > 0);
     const seen = new Set();
     for (const part of paper.qs) {
       partCount++;
       assert.ok(!seen.has(part.n));
       seen.add(part.n);
-      assert.ok(paperPages ? part.paperPage >= 2 && part.paperPage <= paperPages : part.paperPage === 0);
+      assert.ok(part.paperPage >= (paper.i === 7 ? 1 : 2) && part.paperPage <= paperPages);
       if (part.endPage) assert.ok(part.endPage > part.paperPage && part.endPage <= paperPages);
       const samePage = paper.qs.filter(item => item.p === part.p);
       assert.equal(part.slot, samePage.length > 1 ? samePage.indexOf(part) + 1 : undefined);
@@ -140,6 +141,8 @@ test("past papers provide direct matching document pairs and valid chapter pract
       assert.ok(part.p >= 1 && part.p <= scheme.pages);
     }
   }
+  const may = papers.find(paper => paper.i === 7);
+  assert.deepEqual(Array.from(may.qs, part => [part.n, part.paperPage, part.endPage ?? null]), [["1", 1, null], ["2(a)", 1, null], ["2(b)", 2, null], ["3(a)", 2, null], ["4", 2, null], ["5", 2, null], ["6(a)", 2, null], ["6(b)", 2, 3], ["7", 3, null], ["8", 3, null]]);
   assert.equal(pairs.size, 11);
   assert.equal(partCount, 131);
   const pack = "resources/ICT600-Student-Exam-Reference-Pack.zip";
