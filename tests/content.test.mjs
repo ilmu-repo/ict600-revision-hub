@@ -34,7 +34,7 @@ test("every activity contains the fields required by its interaction", () => {
 
 test("offline cache lists existing files", () => {
   const serviceWorker = fs.readFileSync(path.join(root, "site/sw.js"), "utf8");
-  assert.match(serviceWorker, /const RELEASE = "14"/);
+  assert.match(serviceWorker, /const RELEASE = "15"/);
   const match = serviceWorker.match(/const CORE = \[([\s\S]*?)\];/);
   assert.ok(match);
   const files = [...match[1].matchAll(/"\.\/(.*?)"/g)].map((entry) => entry[1].split("?")[0]).filter(Boolean);
@@ -49,11 +49,11 @@ test("release cache prevents mixed HTML and script versions", () => {
   assert.match(serviceWorker, /name\.startsWith\(CACHE_PREFIX\)/);
   assert.doesNotMatch(serviceWorker, /cached\s*\|\|\s*fetch\(event\.request\)/);
 
-  ["index.html", "practice.html", "paper-library.html", "flashcards.html", "flashcard-study.html"].forEach((file) => {
+  ["index.html", "practice.html", "flashcards.html", "flashcard-study.html"].forEach((file) => {
     const html = fs.readFileSync(path.join(root, "site", file), "utf8");
     const shellReferences = [...html.matchAll(/(?:src|href)="((?:assets|data)\/[^"?]+|manifest\.webmanifest)([^"]*)"/g)];
     assert.ok(shellReferences.length > 0, `${file} should load release-bound shell files`);
-    shellReferences.forEach((reference) => assert.match(reference[2], /\?release=14/, `Unversioned shell file in ${file}: ${reference[1]}`));
+    shellReferences.forEach((reference) => assert.match(reference[2], /\?release=15/, `Unversioned shell file in ${file}: ${reference[1]}`));
   });
 });
 
@@ -69,7 +69,7 @@ test("dashboard explains shared mastery and provides session resume controls", (
   assert.match(home, /Progress is shared across all review styles/i);
   assert.match(home, /id="resumeSession"/);
   assert.match(home, /id="restartSession"/);
-  assert.match(home, /href="flashcards\.html\?release=14"/);
+  assert.match(home, /href="flashcards\.html\?release=15"/);
 });
 
 test("flashcard bank has 25 varied, traceable cards for every chapter", () => {
@@ -95,7 +95,7 @@ test("flashcard setup opens a separate distraction-free study screen", () => {
   ["flashChapterGrid", "flashCategoryFilters", "startFocusedStudy", "reviewWeak"].forEach((id) => {
     assert.match(setupPage, new RegExp(`id="${id}"`));
   });
-  assert.match(setupPage, /href="flashcard-study\.html\?release=14&amp;chapter=1"/);
+  assert.match(setupPage, /href="flashcard-study\.html\?release=15&amp;chapter=1"/);
   assert.match(setupPage, /assets\/flashcard-setup\.js/);
   assert.doesNotMatch(setupPage, /id="flashCard"/);
   ["flashCard", "flipCard", "ratingActions", "deckCounter", "exitFocus"].forEach((id) => {
@@ -109,29 +109,27 @@ test("flashcard setup opens a separate distraction-free study screen", () => {
   assert.match(styles, /prefers-reduced-motion:[^)]+\)[\s\S]*animation:\s*none\s*!important/);
 });
 
-test("exam library exposes eleven matching question and corrected scheme pairs", () => {
-  const examPage = fs.readFileSync(path.join(root, "site/paper-library.html"), "utf8");
-  const cards = [...examPage.matchAll(/<article class="exam-card" data-exam-card>([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length, 11);
-  assert.doesNotMatch(examPage, /Scheme under review|Pack under review/);
-  const questions = new Set();
-  const schemes = new Set();
-  cards.forEach(([, card]) => {
-    const question = card.match(/href="(resources\/exams\/[^" ]+\/Questions\/[^" ]+-Question\.(?:pdf|docx))"/);
-    const scheme = card.match(/<details><summary>Reveal corrected scheme<\/summary><a[^>]+href="(resources\/exams\/[^" ]+-Corrected-Student-Scheme\.pdf)"/);
-    assert.ok(question && scheme, "Every exam card needs a question and a deliberate scheme reveal");
-    const expected = question[1].replace("/Questions/", "/").replace(/-Question\.(pdf|docx)$/, "-Corrected-Student-Scheme.pdf");
-    assert.equal(scheme[1], expected);
-    questions.add(question[1]);
-    schemes.add(scheme[1]);
-  });
-  assert.equal(questions.size, 11);
-  assert.equal(schemes.size, 11);
+test("past papers provide direct matching document pairs and valid chapter practice links", () => {
+  const hub = fs.readFileSync(path.join(root, "site/assets/hub.js"), "utf8");
+  const { docs, papers } = vm.runInNewContext(hub.slice(0, hub.indexOf("const $=")) + "({docs,papers})");
+  const pairs = new Set();
+  for (const paper of papers) {
+    const question = docs["p" + paper.i].path;
+    const scheme = docs["s" + paper.i];
+    assert.equal(scheme.path, question.replace("/Questions/", "/").replace(/-Question\.(pdf|docx)$/, "-Corrected-Student-Scheme.pdf"));
+    for (const resource of [question, scheme.path]) assert.ok(fs.existsSync(path.join(root, "site", resource)), resource);
+    pairs.add(question);
+    for (const part of paper.qs) {
+      assert.ok(part.c.length && part.c.every(id => data.chapters.some(ch => ch.id === id)));
+      assert.ok(part.p >= 1 && part.p <= scheme.pages);
+    }
+  }
+  assert.equal(pairs.size, 11);
   const pack = "resources/ICT600-Student-Exam-Reference-Pack.zip";
-  assert.ok(examPage.includes(`href="${pack}"`));
-  [...questions, ...schemes, pack].forEach((resource) => {
-    assert.ok(fs.existsSync(path.join(root, "site", resource)), `Missing exam resource: ${resource}`);
-  });
+  assert.ok(hub.includes('href="' + pack + '"') && fs.existsSync(path.join(root, "site", pack)));
+  for (const file of ["exams.html","paper-library.html"]) {
+    assert.match(fs.readFileSync(path.join(root, "site", file),"utf8"), /url=index\.html#papers/);
+  }
 });
 
 test("public student hub requires no class join and contains no lab PDFs", () => {

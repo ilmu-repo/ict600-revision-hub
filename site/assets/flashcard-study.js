@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const RELEASE = "14";
+  const RELEASE = "15";
   const STORAGE_KEY = "ict600.flashcards.v1";
   const data = window.ICT600_DATA;
   const flashData = window.ICT600_FLASHCARDS;

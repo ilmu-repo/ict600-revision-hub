@@ -1,4 +1,4 @@
-const RELEASE = "14";
+const RELEASE = "15";
 const CACHE_PREFIX = "ict600-revision-v";
 const CACHE = `${CACHE_PREFIX}${RELEASE}`;
 const RETAIN_RELEASES = 3;
@@ -7,22 +7,22 @@ const CORE = [
   "./index.html",
   "./practice.html",
   "./paper-library.html",
-  "./assets/hub.js?release=14",
-  "./assets/hub.css?release=14",
-  "./assets/study-theme.js?release=14",
-  "./assets/study-theme.css?release=14",
+  "./assets/hub.js?release=15",
+  "./assets/hub.css?release=15",
+  "./assets/study-theme.js?release=15",
+  "./assets/study-theme.css?release=15",
   "./exams.html",
   "./flashcards.html",
   "./flashcard-study.html",
-  "./assets/styles.css?release=14",
-  "./assets/engine.js?release=14",
-  "./assets/app.js?release=14",
-  "./assets/flashcard-engine.js?release=14",
-  "./assets/flashcard-setup.js?release=14",
-  "./assets/flashcard-study.js?release=14",
-  "./data/questions.js?release=14",
-  "./data/flashcards.js?release=14",
-  "./manifest.webmanifest?release=14",
+  "./assets/styles.css?release=15",
+  "./assets/engine.js?release=15",
+  "./assets/app.js?release=15",
+  "./assets/flashcard-engine.js?release=15",
+  "./assets/flashcard-setup.js?release=15",
+  "./assets/flashcard-study.js?release=15",
+  "./data/questions.js?release=15",
+  "./data/flashcards.js?release=15",
+  "./manifest.webmanifest?release=15",
   "./favicon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
